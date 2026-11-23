@@ -9,20 +9,33 @@ const articles = await Promise.all(
     image:
       typeof article.image === "string"
         ? article.image
-        : (await getImage({ src: article.image, width: 640, format: "webp" })).src,
+        : (await getImage({ src: article.image, width: 640, format: "webp" }))
+            .src,
   })),
 );
 ---
 
-<script type="application/json" id="articles-data" set:html={JSON.stringify(articles)} />
+<script
+  type="application/json"
+  id="articles-data"
+  set:html={JSON.stringify(articles)}
+/>
 
-<section id="featured-articles" class="featured-articles" aria-labelledby="featuredTitle">
+<section
+  id="featured-articles"
+  class="featured-articles"
+  aria-labelledby="featuredTitle"
+>
   <div class="section-heading">
     <p class="eyebrow">Featured elsewhere</p>
     <p class="featured-title" id="featuredTitle">Where I've shown up</p>
   </div>
   <div class="article-carousel" aria-label="Featured articles">
-    <button class="carousel-arrow" id="articlePrev" aria-label="Previous article">
+    <button
+      class="carousel-arrow"
+      id="articlePrev"
+      aria-label="Previous article"
+    >
       &#8592;
     </button>
     <div class="article-track" aria-live="polite">
@@ -43,5 +56,6 @@ const articles = await Promise.all(
       &#8594;
     </button>
   </div>
-  <div class="carousel-dots" id="articleDots" aria-label="Choose an article"></div>
+  <div class="carousel-dots" id="articleDots" aria-label="Choose an article">
+  </div>
 </section>

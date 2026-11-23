@@ -5,19 +5,44 @@
   </p>
 
   <div class="playground-tabs" role="tablist">
-    <button class="tab-btn active" data-tab="tab-binary" role="tab" aria-selected="true">
+    <button
+      class="tab-btn active"
+      data-tab="tab-binary"
+      role="tab"
+      aria-selected="true"
+    >
       Binary counter
     </button>
-    <button class="tab-btn" data-tab="tab-notes" role="tab" aria-selected="false">
+    <button
+      class="tab-btn"
+      data-tab="tab-notes"
+      role="tab"
+      aria-selected="false"
+    >
       Note cards
     </button>
-    <button class="tab-btn" data-tab="tab-hanoi" role="tab" aria-selected="false">
+    <button
+      class="tab-btn"
+      data-tab="tab-hanoi"
+      role="tab"
+      aria-selected="false"
+    >
       Tower of Hanoi
     </button>
-    <button class="tab-btn" data-tab="tab-subnetting" role="tab" aria-selected="false">
+    <button
+      class="tab-btn"
+      data-tab="tab-subnetting"
+      role="tab"
+      aria-selected="false"
+    >
       Subnetting
     </button>
-    <button class="tab-btn" data-tab="tab-roblox" role="tab" aria-selected="false">
+    <button
+      class="tab-btn"
+      data-tab="tab-roblox"
+      role="tab"
+      aria-selected="false"
+    >
       Roblox games
     </button>
   </div>
@@ -48,8 +73,8 @@
   <!-- Note cards -->
   <div class="tab-panel" id="tab-notes" data-panel>
     <p class="lead">
-      Write a card, share the link, whoever opens it sees it straight
-      away. Cards you save stick around in this browser only.
+      Write a card, share the link, whoever opens it sees it straight away.
+      Cards you save stick around in this browser only.
     </p>
 
     <div id="sharedBanner"></div>
@@ -73,8 +98,8 @@
   <!-- Tower of Hanoi -->
   <div class="tab-panel" id="tab-hanoi" data-panel>
     <p class="lead">
-      Click a peg to pick up its top disc, click another peg to drop it
-      there. Move every disc onto the last peg.
+      Click a peg to pick up its top disc, click another peg to drop it there.
+      Move every disc onto the last peg.
     </p>
 
     <div class="hanoi-controls">
@@ -88,16 +113,14 @@
     </div>
 
     <div class="hanoi-board" id="hanoiBoard"></div>
-    <p class="hanoi-status" id="hanoiStatus" aria-live="polite">
-      Moves: 0
-    </p>
+    <p class="hanoi-status" id="hanoiStatus" aria-live="polite">Moves: 0</p>
   </div>
 
   <!-- Subnetting cheat sheet -->
   <div class="tab-panel" id="tab-subnetting" data-panel>
     <p class="lead">
-      Octet rules, the formulas, a full prefix reference table, and a
-      quick calculator.
+      Octet rules, the formulas, a full prefix reference table, and a quick
+      calculator.
     </p>
 
     <div class="rule-grid">
@@ -152,7 +175,12 @@
       <div class="calc-form">
         <div>
           <label for="calcIp">IP address</label>
-          <input type="text" id="calcIp" placeholder="192.168.1.10" value="192.168.1.10" />
+          <input
+            type="text"
+            id="calcIp"
+            placeholder="192.168.1.10"
+            value="192.168.1.10"
+          />
         </div>
         <div>
           <label for="calcCidr">CIDR</label>
@@ -173,11 +201,20 @@
 
     <div class="panel">
       <div class="carousel">
-        <button class="carousel-arrow" id="carouselPrev" aria-label="Previous game">
+        <button
+          class="carousel-arrow"
+          id="carouselPrev"
+          aria-label="Previous game"
+        >
           &#8592;
         </button>
         <div class="carousel-track" aria-live="polite">
-          <a class="carousel-slide" id="carouselLink" target="_blank" rel="noopener">
+          <a
+            class="carousel-slide"
+            id="carouselLink"
+            target="_blank"
+            rel="noopener"
+          >
             <img id="carouselImg" alt="" />
             <div class="carousel-caption">
               <h3 id="carouselTitle"></h3>
