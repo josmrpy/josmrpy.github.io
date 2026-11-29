@@ -1,5 +1,3 @@
-import { ROBLOX_GAMES } from "../data/roblox-games.js";
-
 // Runs each feature on its own, so an error in one doesn't stop the others.
 function init(name, fn) {
   try {
@@ -39,6 +37,31 @@ function createCarousel({ items, dotsEl, prevEl, nextEl, label, show }) {
   render();
 }
 
+// ===== navigation =====
+init("navigation", function () {
+  const links = [...document.querySelectorAll(".nav-links a")];
+  const sections = links
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+  function setActive(id) {
+    links.forEach((link) =>
+      link.classList.toggle("active", link.getAttribute("href") === "#" + id),
+    );
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActive(visible.target.id);
+    },
+    { rootMargin: "-20% 0px -65% 0px", threshold: [0, 0.25, 0.5] },
+  );
+
+  sections.forEach((section) => observer.observe(section));
+});
 
 // ===== playground tabs =====
 init("tabs", function () {
@@ -337,7 +360,7 @@ init("hanoi", function () {
 
     const won = pegs[2].length === discCount;
     status.textContent =
-      "Moves: " + moves + (won ? " — solved!" : message ? " — " + message : "");
+      "Moves: " + moves + (won ? ". Solved." : message ? ". " + message : "");
     status.classList.toggle("win", won);
   }
 
@@ -448,7 +471,7 @@ init("subnetting", function () {
     const ipInt = ipToInt(ipInput.value);
     if (ipInt === null) {
       errorEl.textContent =
-        "That IP doesn\u2019t look valid — use four octets 0-255, like 192.168.1.10.";
+        "That IP doesn\u2019t look valid. Use four octets from 0 to 255, like 192.168.1.10.";
       return;
     }
     const cidr = parseInt(cidrSelect.value, 10);
@@ -522,7 +545,7 @@ init("roblox carousel", function () {
   const titleEl = document.getElementById("carouselTitle");
 
   createCarousel({
-    items: ROBLOX_GAMES,
+    items: JSON.parse(document.getElementById("roblox-games-data").textContent),
     dotsEl: document.getElementById("carouselDots"),
     prevEl: document.getElementById("carouselPrev"),
     nextEl: document.getElementById("carouselNext"),
@@ -530,6 +553,7 @@ init("roblox carousel", function () {
     show(game) {
       link.href = game.url;
       img.src = game.image;
+      img.alt = `${game.title} thumbnail`;
       titleEl.textContent = game.title;
     },
   });

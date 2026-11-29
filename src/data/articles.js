@@ -6,7 +6,7 @@ import ccwa from "../assets/thumbs/ccwa.png";
 export const ARTICLES = [
   {
     title: "Connecting Communities Through Tech and Leadership",
-    source: "Georgetown University — CIED",
+    source: "Georgetown University, CIED",
     date: "Sep 2026",
     summary:
       "Case study on my Youth Ambassadors exchange in Cleveland and how it inspired Moody, an app I built for neurodivergent communication.",
@@ -38,7 +38,7 @@ export const ARTICLES = [
   },
   {
     title: "Parlamento Joven Guía y Scout 2026",
-    source: "Asamblea Legislativa Costa Rica — YouTube",
+    source: "Asamblea Legislativa Costa Rica, YouTube",
     date: "Aug 2026",
     summary:
       "Official recap from Costa Rica's Legislative Assembly of the youth civic program I took part in alongside 54 other students nationwide.",
@@ -47,7 +47,7 @@ export const ARTICLES = [
   },
   {
     title: "CCWA welcomes Youth Ambassadors from Latin America",
-    source: "Cleveland Council on World Affairs — Facebook",
+    source: "Cleveland Council on World Affairs, Facebook",
     date: "Nov 2025",
     summary:
       "Post from my host organization in Cleveland about the Youth Ambassadors delegation I was part of, including host families, campus visits, and cultural exchange.",
@@ -56,7 +56,7 @@ export const ARTICLES = [
   },
   {
     title: "Expotécnica 2025: I judged 3 unforgettable STEAM projects",
-    source: "Randy Valverde — YouTube",
+    source: "Randy Valverde, YouTube",
     date: "Dec 2025",
     summary:
       "A STEAM judge's recap of the Expotécnica 2025 finals, featuring Moody, the app I built as one of the three standout projects.",

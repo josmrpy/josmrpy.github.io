@@ -1,4 +1,6 @@
 ---
+import { getImage } from "astro:assets";
+import banner from "../assets/banner.png";
 import "../styles/global.css";
 
 interface Props {
@@ -10,6 +12,13 @@ const {
   title = "josmr.py | Hello, World!",
   description = "Portfolio of Josimar Madrigal (josmr.py): student developer from Costa Rica working on accessibility, civic tech, robotics and networking.",
 } = Astro.props;
+
+const socialBanner = await getImage({
+  src: banner,
+  width: 1200,
+  format: "webp",
+});
+const socialBannerUrl = new URL(socialBanner.src, Astro.site).href;
 ---
 
 <!doctype html>
@@ -17,7 +26,18 @@ const {
   <head>
     <meta charset="UTF-8" />
     <title>{title}</title>
-    <link rel="icon" href="/favicon.ico?v=1" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="alternate icon" href="/favicon.ico?v=1" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
@@ -27,10 +47,10 @@ const {
       property="og:description"
       content="Student developer from Costa Rica: accessibility, civic tech, robotics and networking."
     />
-    <meta
-      property="og:image"
-      content="https://github.com/josmrpy/josmrpy/raw/main/banner.png"
-    />
+    <meta property="og:image" content={socialBannerUrl} />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="300" />
   </head>
   <body>
     <slot />

@@ -20,7 +20,6 @@ const articles = await Promise.all(
   id="articles-data"
   set:html={JSON.stringify(articles)}
 />
-
 <section
   id="featured-articles"
   class="featured-articles"
@@ -28,7 +27,9 @@ const articles = await Promise.all(
 >
   <div class="section-heading">
     <p class="eyebrow">Featured elsewhere</p>
-    <p class="featured-title" id="featuredTitle">Where I've shown up</p>
+    <p class="featured-title" id="featuredTitle">
+      Where I've shown up
+    </p>
   </div>
   <div class="article-carousel" aria-label="Featured articles">
     <button
@@ -36,7 +37,7 @@ const articles = await Promise.all(
       id="articlePrev"
       aria-label="Previous article"
     >
-      &#8592;
+      ⮜
     </button>
     <div class="article-track" aria-live="polite">
       <a class="article-slide" id="articleLink" target="_blank" rel="noopener">
@@ -48,14 +49,17 @@ const articles = await Promise.all(
           </div>
           <h3 id="articleTitle"></h3>
           <p id="articleSummary"></p>
-          <span class="article-cta">Read article &#8594;</span>
+          <span class="article-cta">Read article</span>
         </div>
       </a>
     </div>
     <button class="carousel-arrow" id="articleNext" aria-label="Next article">
-      &#8594;
+      ⮞
     </button>
   </div>
-  <div class="carousel-dots" id="articleDots" aria-label="Choose an article">
-  </div>
+  <div
+    class="carousel-dots"
+    id="articleDots"
+    aria-label="Choose an article"
+  ></div>
 </section>

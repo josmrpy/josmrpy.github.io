@@ -9,16 +9,6 @@ export default defineConfig({
       {
         protocol: "https",
         hostname: "github.com",
-        pathname: "/josmrpy/josmrpy/raw/main/banner.png",
-      },
-      {
-        protocol: "https",
-        hostname: "raw.githubusercontent.com",
-        pathname: "/josmrpy/josmrpy/main/banner.png",
-      },
-      {
-        protocol: "https",
-        hostname: "github.com",
         pathname: "/josmrpy.png",
       },
       {

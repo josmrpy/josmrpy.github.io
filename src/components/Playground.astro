@@ -1,3 +1,12 @@
+---
+import { ROBLOX_GAMES } from "../data/roblox-games.js";
+---
+
+<script
+  type="application/json"
+  id="roblox-games-data"
+  set:html={JSON.stringify(ROBLOX_GAMES)}
+/>
 <section id="playground">
   <h2>Playground</h2>
   <p class="lead">
@@ -54,18 +63,32 @@
     </p>
     <div class="panel">
       <div class="bit-values">
-        <span>128</span><span>64</span><span>32</span><span>16</span>
-        <span>8</span><span>4</span><span>2</span><span>1</span>
+        <span>128</span>
+        <span>64</span>
+        <span>32</span>
+        <span>16</span>
+        <span>8</span>
+        <span>4</span>
+        <span>2</span>
+        <span>1</span>
       </div>
       <div class="byte-row" id="byteRow"></div>
       <div class="binary-readout">
-        <div class="decimal" id="decimalOut">0</div>
+        <div class="decimal" id="decimalOut">
+          0
+        </div>
         <div id="binaryOut">00000000</div>
       </div>
       <div class="binary-controls">
-        <button class="btn-ghost" id="decBtn">-1</button>
-        <button class="btn-ghost" id="incBtn">+1</button>
-        <button class="btn-ghost" id="resetBtn">reset</button>
+        <button class="btn-ghost" id="decBtn">
+          -1
+        </button>
+        <button class="btn-ghost" id="incBtn">
+          +1
+        </button>
+        <button class="btn-ghost" id="resetBtn">
+          reset
+        </button>
       </div>
     </div>
   </div>
@@ -86,13 +109,17 @@
         </div>
         <textarea id="noteBody" placeholder="Write something..."></textarea>
         <div>
-          <button class="btn" id="addNoteBtn">Add card</button>
+          <button class="btn" id="addNoteBtn">
+            Add card
+          </button>
         </div>
       </div>
     </div>
 
     <div class="card-grid" id="cardGrid"></div>
-    <p class="empty-hint" id="emptyHint">No cards yet — add one above.</p>
+    <p class="empty-hint" id="emptyHint">
+      No cards yet. Add one above.
+    </p>
   </div>
 
   <!-- Tower of Hanoi -->
@@ -103,17 +130,25 @@
     </p>
 
     <div class="hanoi-controls">
-      <label for="discCount" class="hanoi-label">discs:</label>
+      <label for="discCount" class="hanoi-label">
+        discs:
+      </label>
       <select id="discCount">
         <option value="3">3</option>
-        <option value="4" selected>4</option>
+        <option value="4" selected>
+          4
+        </option>
         <option value="5">5</option>
       </select>
-      <button class="btn-ghost" id="hanoiReset">reset</button>
+      <button class="btn-ghost" id="hanoiReset">
+        reset
+      </button>
     </div>
 
     <div class="hanoi-board" id="hanoiBoard"></div>
-    <p class="hanoi-status" id="hanoiStatus" aria-live="polite">Moves: 0</p>
+    <p class="hanoi-status" id="hanoiStatus" aria-live="polite">
+      Moves: 0
+    </p>
   </div>
 
   <!-- Subnetting cheat sheet -->
@@ -186,7 +221,9 @@
           <label for="calcCidr">CIDR</label>
           <select id="calcCidr"></select>
         </div>
-        <button class="btn-accent" id="calcBtn">Calculate</button>
+        <button class="btn-accent" id="calcBtn">
+          Calculate
+        </button>
       </div>
       <p class="calc-error" id="calcError" role="alert"></p>
       <div class="calc-results" id="calcResults"></div>
@@ -196,7 +233,7 @@
   <!-- Roblox games -->
   <div class="tab-panel" id="tab-roblox" data-panel>
     <p class="lead">
-      A few things I've built on Roblox. Use the arrows to browse.
+      A few things I've made on Roblox. Use the arrows to browse.
     </p>
 
     <div class="panel">
@@ -206,7 +243,7 @@
           id="carouselPrev"
           aria-label="Previous game"
         >
-          &#8592;
+          ⮜
         </button>
         <div class="carousel-track" aria-live="polite">
           <a
@@ -215,15 +252,15 @@
             target="_blank"
             rel="noopener"
           >
-            <img id="carouselImg" alt="" />
+            <img id="carouselImg" alt="" loading="lazy" />
             <div class="carousel-caption">
               <h3 id="carouselTitle"></h3>
-              <span class="carousel-cta">Play on Roblox →</span>
+              <span class="carousel-cta">Play on Roblox</span>
             </div>
           </a>
         </div>
         <button class="carousel-arrow" id="carouselNext" aria-label="Next game">
-          &#8594;
+          ⮞
         </button>
       </div>
       <div class="carousel-dots" id="carouselDots"></div>

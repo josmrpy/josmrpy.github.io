@@ -1,10 +1,11 @@
 ---
 import { Image } from "astro:assets";
+import banner from "../assets/banner.png";
 ---
 
 <section id="about">
   <Image
-    src="https://github.com/josmrpy/josmrpy/raw/main/banner_v2.png"
+    src={banner}
     class="about-banner"
     alt="Josimar Madrigal (josmr.py) profile banner"
     width={1200}
@@ -30,23 +31,34 @@ import { Image } from "astro:assets";
     </div>
     <div class="about-copy">
       <p class="about-bio">
-        I'm a Costa Rican student finishing a technical diploma in Network
-        Configuration, Communications Support and Operating Systems at CTP
-        Limón. I'm deeply interested in computer science and programming, and I
-        like getting involved in things where I can learn, build, and
-        contribute. I often end up turning that curiosity into projects of my
-        own — from an AAC app and small platforms to a sumo-fighting robot and
-        simple tools built to solve everyday problems. I'm also drawn to
-        intercultural experiences, civic projects, and youth leadership, and I
-        enjoy getting involved in communities and initiatives beyond the
-        classroom.
+        I'm a Costa Rican student with a technical diploma in Network
+        Configuration, Communications Support and Operating Systems from CTP
+        Limón. What drives me is understanding how technology works and using
+        that knowledge to build practical solutions for real people.
       </p>
       <p class="about-bio">
-        What ties most of it together is a simple idea: technology is most
-        interesting to me when it can solve a real problem. I'm particularly
-        interested in accessibility and civic participation, where software and
-        technical skills can make information, communication, and opportunities
-        easier to reach.
+        My most notable project is Moody, an AAC app built for children with
+        speech difficulties, which placed in the top 5 nationally. It also
+        included a wristband prototype I built with an ESP32 and NeoLEDs,
+        controlled over Bluetooth, that works as an emotional traffic light.
+        I've also built a sumobot, led teams in CENFObot competitions, and I
+        enjoy making simple tools for everyday problems and experimenting with
+        whatever sparks my curiosity.
+      </p>
+      <p class="about-bio">
+        Beyond tech, I'm active in youth leadership, civic engagement, and
+        intercultural exchange. Through the Youth Ambassadors Program, the
+        Asociación de Guías y Scouts de Costa Rica (Guides and Scouts
+        Association of Costa Rica), and other youth participation spaces, I've
+        represented Costa Rica in exchanges and learned to collaborate across
+        backgrounds. I also love sharing what I learn and helping others grow
+        their skills.
+      </p>
+      <p class="about-bio">
+        I believe technology matters most when it serves people, which is why I
+        care about accessibility, education, and civic participation. I'm
+        looking for opportunities to build accessibility-focused software where
+        I can keep learning and make a real difference.
       </p>
       <dl class="quick-facts">
         <div>
@@ -55,17 +67,17 @@ import { Image } from "astro:assets";
         </div>
         <div>
           <dt>Education</dt>
-          <dd>CTP Limón — Networks &amp; Operating Systems, Dec 2026</dd>
+          <dd>CTP Limón, Networks &amp; Operating Systems, Dec 2026</dd>
         </div>
         <div>
           <dt>Languages</dt>
-          <dd>Spanish (native) · English (B2)</dd>
+          <dd>Spanish (native) / English (B2)</dd>
         </div>
         <div>
           <dt>What I do</dt>
           <dd>
-            Programming · Building projects · Technology · Intercultural
-            experiences · Civic engagement
+            Programming / Building projects / Technology / Intercultural
+            experiences / Civic engagement
           </dd>
         </div>
       </dl>

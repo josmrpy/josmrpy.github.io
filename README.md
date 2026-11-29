@@ -30,8 +30,9 @@ The site is a static, responsive, single-page portfolio built with [Astro](https
 - **PJGYS 2026:** Web platform for organizing and publishing 11 legislative proposals, including PDF viewing, search, filtering, and progress tracking.
 - **Sumobot competition:** Autonomous ESP32-based sumo robot programmed with CircuitPython and presented at two editions of Maker Faire San José.
 - **Aion:** Student-led platform connecting a school community of 1,000+ learners with academic and leadership opportunities.
-- **PytoClicker:** Python and Tkinter autoclicker with configurable clicking, hotkeys, and a class-based architecture.
+- **PytoClicker:** Lightweight Windows desktop autoclicker built with Python and Tkinter, with configurable activation keys and click intervals, press-and-hold sleep mode, a compact always-on-top toolbar, and saved English/Spanish settings.
 - **Lyrics Reader:** Python desktop utility for searching and reading song lyrics one line at a time, with LRCLIB integration, local caching, Unicode support, and keyboard controls.
+- **HR Eligibility Certificate Automation:** Python, SQL Server, and CustomTkinter desktop application that prepares standardized employee eligibility certificates from PDF, Word, Excel, and HTML documents, validates eligibility rules, and prevents duplicate certificate numbers.
 
 ### Experience & Achievements (`#experience`)
 
