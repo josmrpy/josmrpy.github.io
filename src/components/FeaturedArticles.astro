@@ -1,65 +1,89 @@
 ---
-import { getImage } from "astro:assets";
+import { Image } from "astro:assets";
 import { ARTICLES } from "../data/articles.js";
-
-// Local images are optimized at build time; remote URLs are used as-is.
-const articles = await Promise.all(
-  ARTICLES.map(async (article) => ({
-    ...article,
-    image:
-      typeof article.image === "string"
-        ? article.image
-        : (await getImage({ src: article.image, width: 640, format: "webp" }))
-            .src,
-  })),
-);
 ---
 
-<script
-  type="application/json"
-  id="articles-data"
-  set:html={JSON.stringify(articles)}
-/>
-<section
-  id="featured-articles"
-  class="featured-articles"
-  aria-labelledby="featuredTitle"
->
-  <div class="section-heading">
-    <p class="eyebrow">Featured elsewhere</p>
-    <p class="featured-title" id="featuredTitle">
-      Where I've shown up
-    </p>
-  </div>
-  <div class="article-carousel" aria-label="Featured articles">
-    <button
-      class="carousel-arrow"
-      id="articlePrev"
-      aria-label="Previous article"
-    >
-      ⮜
-    </button>
-    <div class="article-track" aria-live="polite">
-      <a class="article-slide" id="articleLink" target="_blank" rel="noopener">
-        <img class="article-thumb" id="articleImage" alt="" />
-        <div class="article-content">
-          <div class="article-meta">
-            <span id="articleSource"></span>
-            <span id="articleDate"></span>
-          </div>
-          <h3 id="articleTitle"></h3>
-          <p id="articleSummary"></p>
-          <span class="article-cta">Read article</span>
-        </div>
-      </a>
+<section id="contact" class="featured-articles" aria-labelledby="featuredTitle">
+  <div class="article-heading">
+    <div class="section-heading">
+      <p class="eyebrow">Featured elsewhere</p>
+      <h2 class="featured-title" id="featuredTitle">
+        Where I've shown up
+      </h2>
     </div>
-    <button class="carousel-arrow" id="articleNext" aria-label="Next article">
-      ⮞
-    </button>
+    <div class="article-controls" aria-label="Article navigation">
+      <button
+        class="carousel-arrow"
+        id="articlePrev"
+        type="button"
+        aria-label="Previous article"
+      >
+        ⮜
+      </button>
+      <button
+        class="carousel-arrow"
+        id="articleNext"
+        type="button"
+        aria-label="Next article"
+      >
+        ⮞
+      </button>
+    </div>
   </div>
   <div
-    class="carousel-dots"
-    id="articleDots"
-    aria-label="Choose an article"
-  ></div>
+    class="article-track"
+    id="articleTrack"
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="Featured articles"
+    tabindex="0"
+  >
+    {ARTICLES.map((article, index) => (
+      <article
+        class="article-slide"
+        data-index={index}
+        role="group"
+        aria-roledescription="slide"
+        aria-label={`${index + 1} of ${ARTICLES.length}`}
+      >
+        <a
+          class="article-link"
+          href={article.url}
+          target="_blank"
+          rel="noopener"
+        >
+          <Image
+            class="article-thumb"
+            alt=""
+            src={article.image}
+            width={640}
+            height={360}
+            format="webp"
+            fit="cover"
+            loading="lazy"
+          />
+          <div class="article-content">
+            <div class="article-meta">
+              <span>{article.source}</span>
+              <span>{article.date}</span>
+            </div>
+            <h3 lang={article.lang || "en"}>{article.title}</h3>
+            <p>{article.summary}</p>
+            <span class="article-cta">Read article</span>
+          </div>
+        </a>
+      </article>
+    ))}
+  </div>
+  <div class="carousel-dots" id="articleDots" aria-label="Choose an article">
+    {ARTICLES.map((_, index) => (
+      <button
+        class:list={["dot", { active: index === 0 }]}
+        type="button"
+        data-index={index}
+        aria-label={`Show article ${index + 1}`}
+        aria-current={index === 0 ? "true" : undefined}
+      />
+    ))}
+  </div>
 </section>

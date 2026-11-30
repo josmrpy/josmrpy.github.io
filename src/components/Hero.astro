@@ -1,10 +1,11 @@
 ---
 import { Image } from "astro:assets";
-import sumo from "../assets/sumo.png";
-import fraccion from "../assets/thumbs/fraccion.png";
-import moody from "../assets/thumbs/moody.png";
-import aion from "../assets/thumbs/aion.png";
-import smileseekers from "../assets/thumbs/smileseekers.png";
+import sumobot from "../assets/sumobot.png";
+import fraccion from "../assets/thumbs/projects/fraccion.webp";
+import moody from "../assets/thumbs/projects/moody.webp";
+import aion from "../assets/thumbs/projects/aion.webp";
+import smileseekers from "../assets/thumbs/projects/smileseekers.webp";
+import pytoclicker from "../assets/thumbs/projects/pytoclicker.webp";
 ---
 
 <section id="home">
@@ -55,12 +56,12 @@ import smileseekers from "../assets/thumbs/smileseekers.png";
           aria-label="Open Josimar's featured links"
         >
           <Image
-            src={sumo}
+            src={sumobot}
             alt=""
             width={480}
             height={480}
             format="webp"
-            loading="lazy"
+            loading="eager"
           />
         </button>
         <div class="sumo-menu" id="sumoMenu" aria-hidden="true">
@@ -149,11 +150,14 @@ import smileseekers from "../assets/thumbs/smileseekers.png";
                 target="_blank"
                 rel="noopener"
               >
-                <img
+                <Image
                   class="card-thumb"
+                  src={pytoclicker}
                   loading="lazy"
-                  src="/pytoclicker.ico"
                   alt=""
+                  width={72}
+                  height={72}
+                  format="webp"
                 />
                 <span>
                   <strong>PytoClicker</strong>

@@ -59,22 +59,32 @@ init("navigation", function () {
     );
   }
 
-  if (!("IntersectionObserver" in window)) {
-    setActive(sections[0]?.id || "");
-    return;
+  const activationLine = () => window.innerHeight * 0.25;
+
+  function updateActive() {
+    const activeSection = sections.reduce((active, section) => {
+      if (section.getBoundingClientRect().top <= activationLine()) {
+        return section;
+      }
+      return active;
+    }, null);
+    setActive(activeSection?.id || "");
   }
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setActive(visible.target.id);
-    },
-    { rootMargin: "-20% 0px -65% 0px", threshold: [0, 0.25, 0.5] },
-  );
+  let updatePending = false;
+  function scheduleUpdate() {
+    if (updatePending) return;
+    updatePending = true;
+    window.requestAnimationFrame(() => {
+      updatePending = false;
+      updateActive();
+    });
+  }
 
-  sections.forEach((section) => observer.observe(section));
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("resize", scheduleUpdate);
+  window.addEventListener("load", updateActive, { once: true });
+  updateActive();
 });
 
 // ===== playground tabs =====
@@ -546,28 +556,196 @@ init("subnetting", function () {
 
 // ===== featured articles carousel =====
 init("articles", function () {
-  const link = document.getElementById("articleLink");
-  const source = document.getElementById("articleSource");
-  const date = document.getElementById("articleDate");
-  const image = document.getElementById("articleImage");
-  const title = document.getElementById("articleTitle");
-  const summary = document.getElementById("articleSummary");
+  const track = document.getElementById("articleTrack");
+  const prev = document.getElementById("articlePrev");
+  const next = document.getElementById("articleNext");
+  const dots = [...document.querySelectorAll("#articleDots .dot")];
+  if (!track || !prev || !next) return;
 
-  createCarousel({
-    items: JSON.parse(document.getElementById("articles-data").textContent),
-    dotsEl: document.getElementById("articleDots"),
-    prevEl: document.getElementById("articlePrev"),
-    nextEl: document.getElementById("articleNext"),
-    label: "Show article",
-    show(article) {
-      link.href = article.url;
-      source.textContent = article.source;
-      date.textContent = article.date;
-      image.src = article.image;
-      title.textContent = article.title;
-      title.lang = article.lang || "en";
-      summary.textContent = article.summary;
+  const originals = [...track.querySelectorAll(".article-slide")];
+  if (originals.length === 0) return;
+
+  const lastClone = originals[originals.length - 1].cloneNode(true);
+  const firstClone = originals[0].cloneNode(true);
+
+  [lastClone, firstClone].forEach((clone) => {
+    clone.classList.add("is-clone");
+    clone.setAttribute("aria-hidden", "true");
+    clone.querySelectorAll("a").forEach((link) => {
+      link.tabIndex = -1;
+    });
+  });
+
+  track.prepend(lastClone);
+  track.append(firstClone);
+  const slides = [...track.querySelectorAll(".article-slide")];
+
+  function getCenteredSlide() {
+    const trackRect = track.getBoundingClientRect();
+    const center = trackRect.left + track.clientLeft + track.clientWidth / 2;
+    return slides.reduce((closest, slide) => {
+      const rect = slide.getBoundingClientRect();
+      const distance = Math.abs(rect.left + rect.width / 2 - center);
+      const closestRect = closest.getBoundingClientRect();
+      const closestDistance = Math.abs(
+        closestRect.left + closestRect.width / 2 - center,
+      );
+      return distance < closestDistance ? slide : closest;
+    });
+  }
+
+  function centerSlide(slide, smooth) {
+    const trackRect = track.getBoundingClientRect();
+    const slideRect = slide.getBoundingClientRect();
+    const center = trackRect.left + track.clientLeft + track.clientWidth / 2;
+    const slideCenter = slideRect.left + slideRect.width / 2;
+    const distance = slideCenter - center;
+
+    if (
+      smooth &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      track.scrollBy({ left: distance, behavior: "smooth" });
+      return;
+    }
+
+    const previousSnap = track.style.scrollSnapType;
+    const previousBehavior = track.style.scrollBehavior;
+    track.style.scrollSnapType = "none";
+    track.style.scrollBehavior = "auto";
+    track.scrollLeft += distance;
+    track.style.scrollSnapType = previousSnap;
+    track.style.scrollBehavior = previousBehavior;
+  }
+
+  function updateActiveSlide() {
+    const activeSlide = getCenteredSlide();
+    const activeIndex = Number(activeSlide.dataset.index);
+
+    slides.forEach((slide) => {
+      slide.classList.toggle("is-active", slide === activeSlide);
+    });
+    dots.forEach((dot) => {
+      const isActive = Number(dot.dataset.index) === activeIndex;
+      dot.classList.toggle("active", isActive);
+      if (isActive) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+  }
+
+  function normalizeLoop() {
+    const activeSlide = getCenteredSlide();
+    if (activeSlide.classList.contains("is-clone")) {
+      const original = originals.find(
+        (slide) => slide.dataset.index === activeSlide.dataset.index,
+      );
+      if (original) centerSlide(original, false);
+    }
+    updateActiveSlide();
+  }
+
+  function move(direction) {
+    let activeSlide = getCenteredSlide();
+    if (activeSlide.classList.contains("is-clone")) {
+      normalizeLoop();
+      activeSlide = getCenteredSlide();
+    }
+
+    const index = originals.indexOf(activeSlide);
+    const target =
+      direction < 0
+        ? index === 0
+          ? lastClone
+          : originals[index - 1]
+        : index === originals.length - 1
+          ? firstClone
+          : originals[index + 1];
+    centerSlide(target, true);
+  }
+
+  let settleTimer;
+  track.addEventListener(
+    "scroll",
+    () => {
+      updateActiveSlide();
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(normalizeLoop, 180);
     },
+    { passive: true },
+  );
+  track.addEventListener("scrollend", normalizeLoop);
+  prev.addEventListener("click", () => move(-1));
+  next.addEventListener("click", () => move(1));
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const target = originals[Number(dot.dataset.index)];
+      if (target) centerSlide(target, true);
+    });
+  });
+  track.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      move(-1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      move(1);
+    }
+  });
+
+  let dragging = false;
+  let dragged = false;
+  let suppressClick = false;
+  let pointerStartX = 0;
+  let scrollStart = 0;
+
+  track.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    dragging = true;
+    dragged = false;
+    pointerStartX = event.clientX;
+    scrollStart = track.scrollLeft;
+    track.classList.add("is-dragging");
+    track.setPointerCapture(event.pointerId);
+  });
+  track.addEventListener("pointermove", (event) => {
+    if (!dragging) return;
+    const distance = event.clientX - pointerStartX;
+    if (Math.abs(distance) > 4) dragged = true;
+    if (dragged) track.scrollLeft = scrollStart - distance;
+  });
+
+  function finishDragging(event) {
+    if (!dragging) return;
+    dragging = false;
+    track.classList.remove("is-dragging");
+    if (dragged) {
+      suppressClick = true;
+      window.setTimeout(() => {
+        suppressClick = false;
+      }, 500);
+    }
+    if (track.hasPointerCapture(event.pointerId)) {
+      track.releasePointerCapture(event.pointerId);
+    }
+  }
+
+  track.addEventListener("pointerup", finishDragging);
+  track.addEventListener("pointercancel", finishDragging);
+  track.addEventListener(
+    "click",
+    (event) => {
+      if (!suppressClick) return;
+      event.preventDefault();
+      event.stopPropagation();
+      suppressClick = false;
+    },
+    true,
+  );
+  track.addEventListener("dragstart", (event) => event.preventDefault());
+
+  requestAnimationFrame(() => {
+    centerSlide(originals[0], false);
+    updateActiveSlide();
   });
 });
 

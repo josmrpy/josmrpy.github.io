@@ -1,0 +1,27 @@
+---
+import { Image } from "astro:assets";
+import sumobot from "../assets/sumobot.png";
+import Contact from "./Contact.astro";
+---
+
+<div class="page-end">
+  <div class="page-end-inner">
+    <Image
+      src={sumobot}
+      class="page-end-mascot"
+      alt=""
+      width={72}
+      height={72}
+      format="webp"
+      loading="lazy"
+    />
+    <div class="page-end-copy">
+      <p class="page-end-title">Pura vida. You made it to the end.</p>
+      <p>Thanks for taking the time to explore my work.</p>
+    </div>
+    <a class="page-end-top" href="#home" aria-label="Back to top">
+      Top <span aria-hidden="true">↑</span>
+    </a>
+  </div>
+  <Contact />
+</div>
