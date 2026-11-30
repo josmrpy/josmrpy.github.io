@@ -4,6 +4,11 @@ import { defineConfig } from "astro/config";
 // https://astro.build/config
 export default defineConfig({
   site: "https://josmrpy.github.io",
+  vite: {
+    build: {
+      cssMinify: false,
+    },
+  },
   image: {
     remotePatterns: [
       {

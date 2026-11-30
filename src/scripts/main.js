@@ -11,6 +11,15 @@ function init(name, fn) {
 function createCarousel({ items, dotsEl, prevEl, nextEl, label, show }) {
   let index = 0;
 
+  if (!dotsEl || !prevEl || !nextEl) return;
+
+  if (!Array.isArray(items) || items.length === 0) {
+    dotsEl?.replaceChildren();
+    prevEl?.setAttribute("disabled", "");
+    nextEl?.setAttribute("disabled", "");
+    return;
+  }
+
   function render() {
     show(items[index]);
     [...dotsEl.children].forEach((dot, i) => {
@@ -50,6 +59,11 @@ init("navigation", function () {
     );
   }
 
+  if (!("IntersectionObserver" in window)) {
+    setActive(sections[0]?.id || "");
+    return;
+  }
+
   const observer = new IntersectionObserver(
     (entries) => {
       const visible = entries
@@ -67,9 +81,11 @@ init("navigation", function () {
 init("tabs", function () {
   const tabs = [...document.querySelectorAll(".tab-btn")];
   const panels = document.querySelectorAll(".tab-panel");
+  if (tabs.length === 0) return;
 
   tabs.forEach((tab) => {
     const panel = document.getElementById(tab.dataset.tab);
+    if (!panel) return;
     tab.id = "btn-" + tab.dataset.tab;
     tab.setAttribute("aria-controls", panel.id);
     panel.setAttribute("role", "tabpanel");
@@ -111,10 +127,12 @@ init("tabs", function () {
 init("sumo menu", function () {
   const trigger = document.getElementById("sumoTrigger");
   const menu = document.getElementById("sumoMenu");
+  if (!trigger || !menu) return;
 
   function setOpen(open) {
     menu.classList.toggle("open", open);
     trigger.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-hidden", String(!open));
   }
 
   trigger.addEventListener("click", () =>
@@ -193,8 +211,15 @@ init("note cards", function () {
 
   function loadCards() {
     try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || fallback;
-    } catch (e) {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (!Array.isArray(parsed)) return fallback;
+      return parsed.filter(
+        (card) =>
+          card &&
+          typeof card === "object" &&
+          (typeof card.id === "string" || typeof card.id === "number"),
+      );
+    } catch {
       return fallback;
     }
   }
@@ -271,7 +296,11 @@ init("note cards", function () {
     const body = bodyInput.value.trim();
     if (!body) return;
     const cards = loadCards();
-    cards.unshift({ id: Date.now(), title, body });
+    cards.unshift({
+      id: globalThis.crypto?.randomUUID?.() || Date.now(),
+      title,
+      body,
+    });
     saveCards(cards);
     titleInput.value = "";
     bodyInput.value = "";
@@ -301,7 +330,11 @@ init("note cards", function () {
 
       document.getElementById("saveSharedBtn").addEventListener("click", () => {
         const cards = loadCards();
-        cards.unshift({ id: Date.now(), title: shared.t, body: shared.b });
+        cards.unshift({
+          id: globalThis.crypto?.randomUUID?.() || Date.now(),
+          title: shared.t,
+          body: shared.b,
+        });
         saveCards(cards);
         renderCards();
         banner.remove();
